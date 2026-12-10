@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>F1 HORIZONTE — Simulador de Corrida em Primeira Pessoa</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="menuOpen">
+    <canvas id="cv"></canvas>
+
+    <!-- ================= MENU / TELA APRESENTAÇÃO ================= -->
+    <div id="menu">
+      <div id="menuWrap">
+        <div id="menuLeft" class="panel">
+          <div class="brand">
+            <h1>F1&nbsp;HORIZONTE</h1>
+            <span class="tag">simulador em primeira pessoa</span>
+          </div>
+          <div class="subtitle">
+            Campeonato virtual — pista fechada, IA adaptativa, clima dinâmico e
+            aderência variável.
+          </div>
+          <h2 class="sec">Circuito</h2>
+          <div id="circuitList"></div>
+        </div>
+        <div id="menuRight" class="panel">
+          <h2 class="sec">Sua equipe</h2>
+          <div id="teamGrid"></div>
+          <h2 class="sec">Distância de corrida</h2>
+          <div class="row">
+            <label>Voltas</label
+            ><input
+              id="rngLaps"
+              type="range"
+              min="1"
+              max="30"
+              step="1"
+              value="5"
+            /><span class="val" id="valLaps">5</span>
+          </div>
+          <div class="row">
+            <label>Adversários</label
+            ><input
+              id="rngOpp"
+              type="range"
+              min="0"
+              max="15"
+              step="1"
+              value="7"
+            /><span class="val" id="valOpp">7</span>
+          </div>
+          <h2 class="sec">Dificuldade da IA</h2>
+          <div class="seg" id="segDiff"></div>
+          <h2 class="sec">Clima</h2>
+          <div class="seg" id="segWeather"></div>
+          <button id="btnStart">COMEÇAR CORRIDA</button>
+          <div class="hint">
+            <b>W</b>/<b>↑</b> acelerar &nbsp; <b>S</b>/<b>↓</b> frear &nbsp;
+            <b>A D</b>/<b>← →</b> direção<br />
+            <b>Espaço</b> freio de mão &nbsp; <b>P</b>/<b>Esc</b> pausa &nbsp;
+            <b>M</b> som &nbsp; <b>R</b> reiniciar (na pausa)<br />
+            Suporta controle (gamepad). Clique em <b>COMEÇAR CORRIDA</b> para
+            liberar o áudio.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSA ================= -->
+    <div id="pauseOv" class="overlay hidden">
+      <div class="panel">
+        <h2>CORRIDA PAUSADA</h2>
+        <div id="pauseInfo" style="color: var(--dim); font-size: 13px"></div>
+        <div class="ovBtns">
+          <button class="ovBtn primary" id="btnResume">CONTINUAR</button>
+          <button class="ovBtn" id="btnRestart">REINICIAR CORRIDA</button>
+          <button class="ovBtn" id="btnToMenu">VOLTAR AO MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RESULTADOS ================= -->
+    <div id="resOv" class="overlay hidden">
+      <div class="panel">
+        <h2 id="resTitle">RESULTADO FINAL</h2>
+        <div id="resSub" style="color: var(--dim); font-size: 13px"></div>
+        <div id="newRecord" class="hidden">NOVO RECORDE DA PISTA!</div>
+        <table id="resTable"></table>
+        <div class="ovBtns">
+          <button class="ovBtn primary" id="btnAgain">CORRER NOVAMENTE</button>
+          <button class="ovBtn" id="btnResMenu">MENU PRINCIPAL</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/util.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/track.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/scenery.js"></script>
+    <script src="js/fx.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
